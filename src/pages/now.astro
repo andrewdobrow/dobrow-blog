@@ -3,38 +3,115 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE } from '../consts';
+
+const updated = '2026-12-16';
+const updatedLabel = 'December 16, 2026';
 ---
 <!doctype html>
 <html lang="en">
-  <head><BaseHead title={`Now — ${SITE_TITLE}`} description="What Andrew Dobrow is working on and thinking about right now." /></head>
+  <head>
+    <BaseHead
+      title={`Now — ${SITE_TITLE}`}
+      description="What Andrew Dobrow is building, reading, listening to and thinking about right now."
+    />
+  </head>
   <body>
     <Header />
     <main>
       <header class="page-heading">
         <h1>Now</h1>
-        <p>What I'm up to lately. <span class="updated">Updated December 12, 2026.</span></p>
+        <p>A little about what I'm doing, enjoying and thinking about lately.</p>
+        <p class="now-meta">
+          Hobe Sound, Florida <span aria-hidden="true">·</span>
+          Updated <time datetime={updated}>{updatedLabel}</time>
+        </p>
       </header>
 
-<article class="prose now-content">
+      <article class="prose now-content">
+        <section class="now-section" aria-labelledby="building">
+          <h2 id="building">Building</h2>
+          <p>
+            Most of my time is going into
+            <a href="https://treasurecoast.today">Treasure Coast Today</a>.
+            I'm continuing to develop an automated primary source engine so we can
+            do more original local reporting. It's almost there, but still requires
+            more manual work than I'd like and the sourcing isn't perfect.
+          </p>
+          <p>
+            I'm also still half working on <a href="https://plainnews.app">Plain</a>,
+            despite some distribution issues on the App Store after the latest update.
+          </p>
+        </section>
 
-<p>        
-<ul> 
-<li>continuing to develop an automated primary source engine for more original reporting on <a href="https://treasurecoast.today">Treasure Coast Today.</a> It's almost there, but still too manual.</li>
-<li>still half working on <a href="https://plainnews.app">Plain</a>, despite some distribution issues on the App Store after the newest update.</li>
-<li>listening through albums I haven't heard on the RYM top album list.</li>
-<li>really working on making my various projects enough to live off independently.</li></p>
+        <section class="now-section" aria-labelledby="reading">
+          <h2 id="reading">Reading</h2>
+          <p>
+            <a href="https://www.goodreads.com/book/show/247642509-the-gunslinger"><em>The Gunslinger</em></a>
+            by Stephen King.
+          </p>
+        </section>
 
-        <h2>Reading</h2>
-        <p><a href="https://www.goodreads.com/book/show/247642509-the-gunslinger">The Gunslinger</a> by Stephen King</p>
+        <section class="now-section" aria-labelledby="listening">
+          <h2 id="listening">Listening</h2>
+          <p>
+            I'm working my way through the highest-rated albums on
+            <a href="https://rateyourmusic.com/">Rate Your Music</a>, specifically
+            seeking out albums I've never listened to before. Most recently <a href="https://rateyourmusic.com/release/album/nick-drake/bryter-layter/">Bryter Layter by Nick Drake.</a></p>
+        </section>
 
-        <p class="now-explainer">This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer">/now page</a>: a simple, periodically updated answer to “what are you up to these days?”</p>
+        <section class="now-section" aria-labelledby="thinking">
+          <h2 id="thinking">Thinking about</h2>
+          <p>
+            My son just turned 14, so I've been thinking a lot about mortality. I probably think about it a little too often, to be honest. I should be doing less time thinking aabout life and more time living it.
+          </p>
+        </section>
+
+        <p class="now-explainer">
+          This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer">/now page</a>:
+          a simple, periodically updated answer to “what are you up to these days?”
+        </p>
       </article>
     </main>
     <Footer />
   </body>
 </html>
+
 <style>
-.updated { white-space: nowrap; color: #87918b; font-size: .84rem; }
-.now-content strong { font-weight: 700; }
-.now-explainer { border-top: 1px solid var(--line); margin-top: 40px !important; padding-top: 20px; color: var(--muted); font-size: .87rem; }
+  .page-heading .now-meta {
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .now-meta span {
+    margin: 0 0.25rem;
+  }
+
+  .now-meta time {
+    white-space: nowrap;
+  }
+
+  .now-section + .now-section {
+    border-top: 1px solid var(--line);
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+  }
+
+  .now-section h2 {
+    margin-top: 0;
+    margin-bottom: 0.65rem;
+  }
+
+  .now-section > :last-child {
+    margin-bottom: 0;
+  }
+
+  .now-explainer {
+    border-top: 1px solid var(--line);
+    margin-top: 40px !important;
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 0.87rem;
+  }
 </style>
